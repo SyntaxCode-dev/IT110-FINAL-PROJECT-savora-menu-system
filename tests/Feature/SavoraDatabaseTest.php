@@ -1,7 +1,7 @@
 <?php
 
-use App\Actions\CreateOrder;
-use App\Actions\MarkOrderPaid;
+use App\Actions\Orders\CreateOrder;
+use App\Actions\Orders\MarkOrderPaid;
 use App\Models\Category;
 use App\Models\User;
 use Illuminate\Auth\Access\AuthorizationException;

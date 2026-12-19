@@ -14,6 +14,14 @@ return [
     |
     */
 
+    
+    'themealdb' => [
+    'base_url' => env('THEMEALDB_BASE_URL'),
+    'timeout' => env('THEMEALDB_TIMEOUT', 10),
+    ],
+
+
+
     'postmark' => [
         'key' => env('POSTMARK_API_KEY'),
     ],

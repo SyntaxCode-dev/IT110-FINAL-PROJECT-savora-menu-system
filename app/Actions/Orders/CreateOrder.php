@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Actions;
+namespace App\Actions\Orders;
 
 use App\Models\MenuItem;
 use App\Models\Order;

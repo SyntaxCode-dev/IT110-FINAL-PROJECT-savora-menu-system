@@ -4,6 +4,11 @@ import AppLogo from '@/components/app-logo';
 import { NavFooter } from '@/components/nav-footer';
 import { NavMain } from '@/components/nav-main';
 import { NavUser } from '@/components/nav-user';
+
+
+import { Heart } from 'lucide-react';
+
+
 import {
     Sidebar,
     SidebarContent,
@@ -13,10 +18,10 @@ import {
     SidebarMenuButton,
     SidebarMenuItem,
 } from '@/components/ui/sidebar';
-import { dashboard, checkout } from '@/routes';
+import { dashboard } from '@/routes';
 import { index as cartIndex } from '@/routes/cart';
 import { index as menuIndex } from '@/routes/menu';
-import { index as ordersIndex } from '@/routes/orders';
+
 import { dashboard as adminDashboard } from '@/routes/admin';
 import { index as adminCategoriesIndex } from '@/routes/admin/categories';
 import { index as adminMenuItemsIndex } from '@/routes/admin/menu-items';
@@ -27,15 +32,24 @@ const customerNavItems: NavItem[] = [
     { title: 'Dashboard', href: dashboard(), icon: LayoutGrid },
     { title: 'Menu', href: menuIndex(), icon: LayoutGrid },
     { title: 'Cart', href: cartIndex(), icon: LayoutGrid },
-    { title: 'Checkout', href: checkout(), icon: LayoutGrid },
-    { title: 'Order History', href: ordersIndex(), icon: LayoutGrid },
+    { title: 'Checkout', href: '/checkout', icon: LayoutGrid },
+    { title: 'Order History', href: '/orders', icon: LayoutGrid },
+    {
+    title: 'Favorites',
+    href: '/favorites',
+    icon: Heart},
 ];
+
 
 const adminNavItems: NavItem[] = [
     { title: 'Admin Dashboard', href: adminDashboard(), icon: LayoutGrid },
     { title: 'Categories', href: adminCategoriesIndex(), icon: LayoutGrid },
     { title: 'Menu Management', href: adminMenuItemsIndex(), icon: LayoutGrid },
     { title: 'Order Management', href: adminOrdersIndex(), icon: LayoutGrid },
+    {
+    title: 'Favorites',
+    href: '/favorites',
+    icon: Heart},
 ];
 
 const footerNavItems: NavItem[] = [
