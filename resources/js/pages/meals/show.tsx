@@ -1,5 +1,5 @@
 
-import { Head, Link, router } from '@inertiajs/react';
+import { Head, Link, router, usePage } from '@inertiajs/react';
 
 type Meal = {
     idMeal: string;
@@ -19,6 +19,11 @@ type Props = {
 };
 
 export default function MealDetails({ meal, isFavorite, error }: Props) {
+
+
+    const { auth } = usePage().props;
+    const isAdmin = auth.user?.role === 'admin';
+
     const ingredients = Array.from({ length: 20 }, (_, index) => {
         const ingredient = meal?.[`strIngredient${index + 1}`];
         const measure = meal?.[`strMeasure${index + 1}`];
@@ -32,6 +37,8 @@ export default function MealDetails({ meal, isFavorite, error }: Props) {
             measure: typeof measure === 'string' ? measure : '',
         };
     }).filter((item) => item !== null);
+
+
 
     function addToFavorites() {
         if (!meal) return;
@@ -63,13 +70,19 @@ export default function MealDetails({ meal, isFavorite, error }: Props) {
                             ← Back to Discover
                         </Link>
 
+
+                    {!isAdmin && (
                         <Link
                             href="/favorites"
                             className="font-semibold text-amber-700 hover:text-amber-800"
                         >
                             My Favorites →
                         </Link>
+
+                        )}
                     </div>
+
+                    
 
                     {error || !meal ? (
                         <div className="mt-8 rounded-lg bg-white p-8 text-center text-stone-600">
@@ -101,6 +114,8 @@ export default function MealDetails({ meal, isFavorite, error }: Props) {
                                         Cuisine: {meal.strArea || 'Not specified'}
                                     </p>
 
+
+                                    {!isAdmin && (
                                     <button
                                         type="button"
                                         onClick={addToFavorites}
@@ -113,6 +128,8 @@ export default function MealDetails({ meal, isFavorite, error }: Props) {
                                     >
                                         {isFavorite ? '♥ Already in Favorites' : '♥ Add to Favorites'}
                                     </button>
+
+                                        )}
 
                                     {meal.strYoutube && (
                                         <a

@@ -23,6 +23,14 @@ use App\Http\Controllers\FavoriteController;
 //experience section
 use Inertia\Inertia;
 
+use App\Http\Controllers\Admin\DashboardController;
+
+
+
+//most favorited food
+use App\Http\Controllers\MostFavoriteFoodController;
+
+
 Route::inertia('/', 'welcome')->name('home');
 Route::inertia('stories', 'savora/section', ['title' => 'Food Stories'])->name('stories.index');
 
@@ -84,13 +92,27 @@ Route::delete('/favorites/{favorite}', [FavoriteController::class, 'destroy'])
     return Inertia::render('savora/experience');
 })->name('savora.experience');
 
+
+
+
+
+Route::get('/most-favorite-foods', [MostFavoriteFoodController::class, 'index'])
+    ->name('most-favorite-foods.index');
+
+
+
+
 });
 
 Route::prefix('admin')
     ->name('admin.')
     ->middleware(['auth', 'verified', 'admin'])
     ->group(function () {
-        Route::inertia('/', 'savora/section', ['title' => 'Admin Dashboard'])->name('dashboard');
+
+        Route::get('/', [DashboardController::class, 'index'])
+    ->name('dashboard');
+
+
         Route::resource('categories', AdminCategoryController::class)->except('show');
         Route::resource('menu-items', AdminMenuItemController::class)
             ->parameters(['menu-items' => 'menuItem'])

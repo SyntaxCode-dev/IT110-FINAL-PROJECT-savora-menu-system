@@ -6,7 +6,9 @@ import { NavMain } from '@/components/nav-main';
 import { NavUser } from '@/components/nav-user';
 
 
-import { Heart } from 'lucide-react';
+
+
+import { Heart, Trophy } from 'lucide-react';
 
 
 import {
@@ -38,6 +40,13 @@ const customerNavItems: NavItem[] = [
     title: 'Favorites',
     href: '/favorites',
     icon: Heart},
+
+    {
+    title: 'Most Favorite Foods',
+    href: '/most-favorite-foods',
+    icon: Trophy,
+},
+
 ];
 
 
@@ -46,10 +55,15 @@ const adminNavItems: NavItem[] = [
     { title: 'Categories', href: adminCategoriesIndex(), icon: LayoutGrid },
     { title: 'Menu Management', href: adminMenuItemsIndex(), icon: LayoutGrid },
     { title: 'Order Management', href: adminOrdersIndex(), icon: LayoutGrid },
+    
+    
+
     {
-    title: 'Favorites',
-    href: '/favorites',
-    icon: Heart},
+    title: 'Most Favorite Foods',
+    href: '/most-favorite-foods',
+    icon: Trophy,
+},
+
 ];
 
 const footerNavItems: NavItem[] = [
